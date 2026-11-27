@@ -55,9 +55,21 @@ interface CachedEmbeddings {
 
 let memoryEmbeddingCache: CachedEmbeddings | null = null;
 
+// __GROQ_API_KEY__ is injected by vite.config.ts define — supports both
+// VITE_GROQ_API_KEY and GROQ_API_KEY Vercel env var names
+declare const __GROQ_API_KEY__: string;
+
 function readEnvGroqKey(): string {
-  const val = import.meta.env.VITE_GROQ_API_KEY;
-  return typeof val === 'string' ? val.trim() : '';
+  // 1. VITE_GROQ_API_KEY (standard Vite prefix)
+  const viteKey = import.meta.env.VITE_GROQ_API_KEY;
+  if (typeof viteKey === 'string' && viteKey.trim()) return viteKey.trim();
+  // 2. GROQ_API_KEY (without prefix — injected via vite define at build time)
+  try {
+    if (typeof __GROQ_API_KEY__ === 'string' && __GROQ_API_KEY__.trim()) {
+      return __GROQ_API_KEY__.trim();
+    }
+  } catch { /* not defined */ }
+  return '';
 }
 
 function readEnvGeminiKey(): string {
