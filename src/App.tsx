@@ -5,6 +5,7 @@ import AboutSection from './sections/AboutSection';
 import ServicesSection from './sections/ServicesSection';
 import ProjectsSection from './sections/ProjectsSection';
 import ContactSection from './sections/ContactSection';
+import PortfolioChatbot from './components/PortfolioChatbot';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
       <ServicesSection />
       <ProjectsSection />
       <ContactSection />
+      <PortfolioChatbot />
     </main>
   );
 }
