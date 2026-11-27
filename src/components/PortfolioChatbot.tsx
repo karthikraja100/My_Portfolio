@@ -182,7 +182,15 @@ const PortfolioChatbot: React.FC = () => {
     if (!question || isLoading) return;
 
     if (!getActiveApiKey()) {
-      setShowKeyPanel(true);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: nextMessageId('err'),
+          role: 'assistant',
+          text: "The AI service is temporarily unavailable. Please reach out to Karthikraja directly at karthikraja200226@gmail.com.",
+          isError: true,
+        },
+      ]);
       return;
     }
 
@@ -289,14 +297,12 @@ const PortfolioChatbot: React.FC = () => {
                       Ask Karthik&apos;s AI
                     </h3>
                     <span
-                      className={`inline-block w-2 h-2 rounded-full flex-shrink-0 ${
-                        hasActiveKey ? 'bg-emerald-400' : 'bg-amber-400'
-                      }`}
+                      className="inline-block w-2 h-2 rounded-full flex-shrink-0 bg-emerald-400"
                       title={hasActiveKey ? `${activeProvider.toUpperCase()} API connected` : 'API key required'}
                     />
                   </div>
                   <p className="text-[11px] uppercase tracking-widest text-slate-400 truncate">
-                    {activeProvider === 'groq' ? 'Groq' : 'Gemini'} RAG · Personal Knowledge
+                    Groq RAG · Personal Knowledge
                   </p>
                 </div>
               </div>
@@ -336,9 +342,9 @@ const PortfolioChatbot: React.FC = () => {
               </div>
             </div>
 
-            {/* API Key Settings Drawer */}
+            {/* API Key Settings Drawer — only shown when admin clicks key icon */}
             <AnimatePresence>
-              {(showKeyPanel || !hasActiveKey) && (
+              {showKeyPanel && (
                 <motion.form
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
